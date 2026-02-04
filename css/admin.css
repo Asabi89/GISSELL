@@ -2,6 +2,148 @@
    GUSTAVE - Admin Panel Styles
    ===================================================== */
 
+/* Admin Gate / Login */
+.admin-gate {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--grey-dark) 0%, var(--black) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.admin-gate.hidden {
+    display: none;
+}
+
+.gate-content {
+    background: var(--white);
+    padding: 50px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.gate-logo {
+    height: 60px;
+    margin-bottom: 30px;
+}
+
+.gate-content h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--black);
+}
+
+.gate-content > p {
+    color: var(--grey-medium);
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.gate-form {
+    text-align: left;
+}
+
+.gate-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--grey-dark);
+}
+
+.gate-form input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--grey-light);
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s ease;
+}
+
+.gate-form input:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.gate-form .btn {
+    width: 100%;
+}
+
+.gate-error {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+    min-height: 20px;
+}
+
+.section-note {
+    color: var(--grey-medium);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Gallery Upload */
+.gallery-upload-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 15px;
+    background: var(--off-white);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.gallery-preview {
+    width: 120px;
+    height: 80px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--grey-light);
+}
+
+.gallery-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-controls {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gallery-controls span {
+    color: var(--grey-medium);
+    font-size: 13px;
+}
+
+.gallery-controls input[type="url"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 1px solid var(--grey-light);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
 .admin-navbar .container {
     display: flex;
     align-items: center;
@@ -359,4 +501,17 @@ input[type="range"]::-webkit-slider-thumb {
     .admin-actions .btn {
         width: 100%;
     }
+}
+
+/* Admin Footer */
+.admin-footer {
+    background-color: var(--grey-dark);
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+.admin-footer p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    text-align: center;
 }

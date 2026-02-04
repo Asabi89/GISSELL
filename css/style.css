@@ -754,6 +754,16 @@ img {
     color: rgba(255, 255, 255, 0.4);
 }
 
+.footer-bottom .admin-link {
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom .admin-link:hover {
+    color: var(--orange);
+}
+
 /* Responsive Design */
 @media (max-width: 992px) {
     .manifeste-pillars,

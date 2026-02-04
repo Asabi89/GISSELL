@@ -1,6 +1,35 @@
 // GUSTAVE - Admin Panel JavaScript with Firebase
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Security Gate
+    const adminGate = document.getElementById('adminGate');
+    const verifyBtn = document.getElementById('verifyBtn');
+    const securityAnswer = document.getElementById('securityAnswer');
+    const gateError = document.getElementById('gateError');
+    const correctAnswer = 'david';
+
+    // Check if already authenticated in this session
+    if (sessionStorage.getItem('adminAuthenticated') === 'true') {
+        adminGate.classList.add('hidden');
+    }
+
+    verifyBtn.addEventListener('click', checkAnswer);
+    securityAnswer.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkAnswer();
+    });
+
+    function checkAnswer() {
+        const answer = securityAnswer.value.trim().toLowerCase();
+        if (answer === correctAnswer) {
+            adminGate.classList.add('hidden');
+            sessionStorage.setItem('adminAuthenticated', 'true');
+        } else {
+            gateError.textContent = 'Mauvaise réponse. Réessayez.';
+            securityAnswer.value = '';
+            securityAnswer.focus();
+        }
+    }
+
     // Navigation between sections
     const navLinks = document.querySelectorAll('.admin-nav a');
     const sections = document.querySelectorAll('.admin-section');
@@ -82,6 +111,48 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setupImageUpload('logoUpload', 'logoPreview', 'logoImage');
     setupImageUpload('heroImageUpload', 'heroImagePreview', 'heroImage');
+
+    // Gallery image uploads
+    setupGalleryUpload('gallery1Img1Upload', 'gallery1Img1Preview', 'gallery1Img1');
+    setupGalleryUpload('gallery1Img2Upload', 'gallery1Img2Preview', 'gallery1Img2');
+    setupGalleryUpload('gallery1Img3Upload', 'gallery1Img3Preview', 'gallery1Img3');
+    setupGalleryUpload('gallery2Img1Upload', 'gallery2Img1Preview', 'gallery2Img1');
+    setupGalleryUpload('gallery2Img2Upload', 'gallery2Img2Preview', 'gallery2Img2');
+    setupGalleryUpload('gallery2Img3Upload', 'gallery2Img3Preview', 'gallery2Img3');
+
+    function setupGalleryUpload(inputId, previewId, urlInputId) {
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+        const urlInput = document.getElementById(urlInputId);
+
+        if (input && preview) {
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 300000) {
+                        showToast('Image trop grande. Maximum 300KB.', 'error');
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        preview.innerHTML = `<img src="${event.target.result}" alt="Preview">`;
+                        if (urlInput) urlInput.value = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // URL input change updates preview
+        if (urlInput && preview) {
+            urlInput.addEventListener('change', () => {
+                if (urlInput.value && urlInput.value.startsWith('http')) {
+                    preview.innerHTML = `<img src="${urlInput.value}" alt="Preview">`;
+                }
+            });
+        }
+    }
 
     // Hero image URL input
     const heroImageUrl = document.getElementById('heroImageUrl');
@@ -252,13 +323,16 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load data on page load
     loadFromFirebase();
 
-    // Show Firebase status
-    setTimeout(() => {
+    });
+
+// Show Firebase status in admin footer
+setTimeout(() => {
+    const statusEl = document.getElementById('adminFirebaseStatus');
+    if (statusEl) {
         if (window.firebaseDB && window.firebaseDB.database) {
-            const badge = document.querySelector('.admin-badge');
-            if (badge) {
-                badge.innerHTML = 'Administration <span style="color: #28a745; margin-left: 5px;">● Firebase</span>';
-            }
+            statusEl.innerHTML = '<span style="color: #28a745;">● Firebase connecté</span>';
+        } else {
+            statusEl.innerHTML = '<span style="color: #dc3545;">● Firebase non connecté</span>';
         }
-    }, 1000);
-});
+    }
+}, 1500);

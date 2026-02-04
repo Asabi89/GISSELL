@@ -13,13 +13,28 @@
     <script src="js/firebase-config.js"></script>
 </head>
 <body>
+    <!-- Login Gate -->
+    <div class="admin-gate" id="adminGate">
+        <div class="gate-content">
+            <img src="assets/logo.png" alt="Gustave" class="gate-logo">
+            <h2>Accès Administration</h2>
+            <p>Répondez à la question pour continuer</p>
+            <div class="gate-form">
+                <label for="securityAnswer">C'est qui le développeur ?</label>
+                <input type="text" id="securityAnswer" placeholder="Votre réponse..." autocomplete="off">
+                <button class="btn btn-primary" id="verifyBtn">Vérifier</button>
+                <p class="gate-error" id="gateError"></p>
+            </div>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar admin-navbar">
         <div class="container">
             <a href="index.html" class="logo">
-                <img src="logo.png" alt="Gustave">
+                <img src="assets/logo.png" alt="Gustave">
             </a>
-            <div class="admin-badge">Administration</div>
+
             <a href="index.html" class="btn btn-primary">Voir le site</a>
         </div>
     </nav>
@@ -219,36 +234,85 @@
                     <!-- Gallery Section -->
                     <section id="section-gallery" class="admin-section">
                         <h2>Galeries d'images</h2>
+                        <p class="section-note">Uploadez une image ou entrez une URL. Max 300KB par image.</p>
                         
                         <div class="form-card">
                             <h3>Galerie 1 (avant Événement)</h3>
-                            <div class="form-group">
-                                <label for="gallery1Img1">Image 1 (URL)</label>
-                                <input type="url" id="gallery1Img1" value="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600">
+                            
+                            <div class="gallery-upload-item">
+                                <div class="gallery-preview" id="gallery1Img1Preview">
+                                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600" alt="Preview">
+                                </div>
+                                <div class="gallery-controls">
+                                    <input type="file" id="gallery1Img1Upload" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('gallery1Img1Upload').click()">Uploader</button>
+                                    <span>ou</span>
+                                    <input type="url" id="gallery1Img1" placeholder="URL de l'image" value="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="gallery1Img2">Image 2 (URL)</label>
-                                <input type="url" id="gallery1Img2" value="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600">
+
+                            <div class="gallery-upload-item">
+                                <div class="gallery-preview" id="gallery1Img2Preview">
+                                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600" alt="Preview">
+                                </div>
+                                <div class="gallery-controls">
+                                    <input type="file" id="gallery1Img2Upload" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('gallery1Img2Upload').click()">Uploader</button>
+                                    <span>ou</span>
+                                    <input type="url" id="gallery1Img2" placeholder="URL de l'image" value="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="gallery1Img3">Image 3 (URL)</label>
-                                <input type="url" id="gallery1Img3" value="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600">
+
+                            <div class="gallery-upload-item">
+                                <div class="gallery-preview" id="gallery1Img3Preview">
+                                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600" alt="Preview">
+                                </div>
+                                <div class="gallery-controls">
+                                    <input type="file" id="gallery1Img3Upload" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('gallery1Img3Upload').click()">Uploader</button>
+                                    <span>ou</span>
+                                    <input type="url" id="gallery1Img3" placeholder="URL de l'image" value="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600">
+                                </div>
                             </div>
                         </div>
 
                         <div class="form-card">
                             <h3>Galerie 2 (après Événement)</h3>
-                            <div class="form-group">
-                                <label for="gallery2Img1">Image 1 (URL)</label>
-                                <input type="url" id="gallery2Img1" value="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600">
+                            
+                            <div class="gallery-upload-item">
+                                <div class="gallery-preview" id="gallery2Img1Preview">
+                                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600" alt="Preview">
+                                </div>
+                                <div class="gallery-controls">
+                                    <input type="file" id="gallery2Img1Upload" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('gallery2Img1Upload').click()">Uploader</button>
+                                    <span>ou</span>
+                                    <input type="url" id="gallery2Img1" placeholder="URL de l'image" value="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="gallery2Img2">Image 2 (URL)</label>
-                                <input type="url" id="gallery2Img2" value="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600">
+
+                            <div class="gallery-upload-item">
+                                <div class="gallery-preview" id="gallery2Img2Preview">
+                                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600" alt="Preview">
+                                </div>
+                                <div class="gallery-controls">
+                                    <input type="file" id="gallery2Img2Upload" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('gallery2Img2Upload').click()">Uploader</button>
+                                    <span>ou</span>
+                                    <input type="url" id="gallery2Img2" placeholder="URL de l'image" value="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=600">
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="gallery2Img3">Image 3 (URL)</label>
-                                <input type="url" id="gallery2Img3" value="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=600">
+
+                            <div class="gallery-upload-item">
+                                <div class="gallery-preview" id="gallery2Img3Preview">
+                                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=600" alt="Preview">
+                                </div>
+                                <div class="gallery-controls">
+                                    <input type="file" id="gallery2Img3Upload" accept="image/*" hidden>
+                                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('gallery2Img3Upload').click()">Uploader</button>
+                                    <span>ou</span>
+                                    <input type="url" id="gallery2Img3" placeholder="URL de l'image" value="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=600">
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -493,6 +557,13 @@
             </div>
         </div>
     </main>
+
+    <!-- Admin Footer -->
+    <footer class="admin-footer">
+        <div class="container">
+            <p>Panneau d'administration GUSTAVE | <span id="adminFirebaseStatus">Vérification...</span></p>
+        </div>
+    </footer>
 
     <script src="js/admin.js"></script>
 </body>
