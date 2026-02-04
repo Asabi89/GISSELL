@@ -1,0 +1,351 @@
+/* =====================================================
+   GUSTAVE - Checkout Page Styles
+   ===================================================== */
+
+.checkout-page {
+    padding: 120px 0 80px;
+    min-height: 100vh;
+    background-color: var(--off-white);
+}
+
+.checkout-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.checkout-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.checkout-header p {
+    font-size: 18px;
+    color: var(--grey-medium);
+}
+
+.checkout-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Ticket Selection */
+.checkout-tickets h2,
+.checkout-summary h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.ticket-options {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ticket-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 30px;
+    align-items: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.ticket-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 10px 30px rgba(232, 90, 27, 0.1);
+}
+
+.ticket-card.featured {
+    border-color: var(--orange);
+}
+
+.ticket-badge {
+    position: absolute;
+    top: -12px;
+    left: 30px;
+    background-color: var(--orange);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ticket-info h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.ticket-info > p {
+    color: var(--grey-medium);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.ticket-features {
+    list-style: none;
+    padding: 0;
+}
+
+.ticket-features li {
+    font-size: 13px;
+    color: var(--grey-dark);
+    padding: 4px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.ticket-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.ticket-price {
+    text-align: center;
+}
+
+.ticket-price .price {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.ticket-price .per-person {
+    font-size: 12px;
+    color: var(--grey-medium);
+}
+
+.ticket-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--grey-light);
+    background-color: var(--white);
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.qty-input {
+    width: 50px;
+    height: 40px;
+    text-align: center;
+    border: 2px solid var(--grey-light);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+}
+
+.qty-input:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+/* Order Summary */
+.checkout-summary {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 100px;
+}
+
+.summary-details {
+    margin-bottom: 30px;
+}
+
+.summary-event {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--grey-light);
+    margin-bottom: 20px;
+}
+
+.summary-event h4 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.summary-event p {
+    font-size: 14px;
+    color: var(--grey-medium);
+    margin-bottom: 4px;
+}
+
+.summary-items {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--grey-light);
+    min-height: 80px;
+}
+
+.summary-items .empty-cart {
+    color: var(--grey-medium);
+    font-style: italic;
+    text-align: center;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.summary-item .item-name {
+    color: var(--grey-dark);
+}
+
+.summary-item .item-price {
+    font-weight: 600;
+}
+
+.summary-totals {
+    padding-top: 20px;
+}
+
+.subtotal, .fees, .total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.total {
+    font-size: 18px;
+    font-weight: 700;
+    padding-top: 15px;
+    border-top: 2px solid var(--grey-light);
+    margin-top: 15px;
+}
+
+.total span:last-child {
+    color: var(--orange);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+/* Payment Form */
+.payment-form {
+    padding-top: 30px;
+    border-top: 1px solid var(--grey-light);
+}
+
+.payment-form h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.payment-form .form-group {
+    margin-bottom: 20px;
+}
+
+.payment-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.payment-form .form-row .form-group {
+    margin-bottom: 20px;
+}
+
+.btn-pay {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-pay:disabled {
+    background-color: var(--grey-light);
+    color: var(--grey-medium);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.secure-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--grey-medium);
+}
+
+.secure-notice svg {
+    color: var(--orange);
+}
+
+/* Simple Footer */
+.footer-simple {
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer-simple p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-simple a {
+    color: var(--orange);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .checkout-content {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+
+    .ticket-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .ticket-quantity {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .checkout-header h1 {
+        font-size: 32px;
+    }
+
+    .ticket-card {
+        padding: 20px;
+    }
+}
